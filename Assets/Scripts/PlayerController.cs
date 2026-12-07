@@ -1,11 +1,16 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections;
+using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour
 {
     public float speed = 3f;
     public float jumpForce = 7f;
+
+    [Header("Kenyamanan Lompat")]
+    public float coyoteTime = 0.12f;       // masih bisa lompat sesaat setelah lepas dari tanah
+    public float jumpBufferTime = 0.12f;   // space yang agak kecepetan tetap dihitung
 
     [Header("Mekanik Nembak (Nyembur)")]
     public GameObject waterPrefab;
@@ -24,6 +29,11 @@ public class PlayerController : MonoBehaviour
     private float shootLockUntil = 0f;
     private bool needsAnticipation = false;
 
+    // deteksi tanah
+    private readonly HashSet<Collider2D> groundContacts = new HashSet<Collider2D>();
+    private float lastGroundedTime = -10f;
+    private float lastJumpPressTime = -10f;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -32,11 +42,19 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.IsGameOver || PauseManager.IsPaused) return;
+        if (GameManager.IsGameOver || PauseManager.IsPaused)
+        {
+            moveInput = 0f;     // berhenti gerak selama jeda
+            return;
+        }
+
+        // buang collider yang sudah hilang / dimatikan (misal platform yang jatuh)
+        groundContacts.RemoveWhere(c => c == null || !c.enabled || !c.gameObject.activeInHierarchy);
+        isGrounded = groundContacts.Count > 0;
+        if (isGrounded) lastGroundedTime = Time.time;
 
         moveInput = Input.GetAxisRaw("Horizontal");
 
-        // Klik di atas UI (tombol pause, dll) nggak dihitung sebagai tembakan
         bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         bool wantShoot = Input.GetMouseButton(0) && !overUI;
 
@@ -50,12 +68,24 @@ public class PlayerController : MonoBehaviour
         if (moveInput > 0 && !facingRight) Flip();
         else if (moveInput < 0 && facingRight) Flip();
 
-        if ((Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space)) && isGrounded)
+        // ===== LOMPAT =====
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space))
+            lastJumpPressTime = Time.time;
+
+        bool canJump = (Time.time - lastGroundedTime) <= coyoteTime && rb.linearVelocity.y <= 0.1f;
+        bool jumpRequested = (Time.time - lastJumpPressTime) <= jumpBufferTime;
+
+        if (canJump && jumpRequested)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             if (anim != null) anim.SetTrigger("jump");
+
+            // cegah lompat ganda
+            lastJumpPressTime = -10f;
+            lastGroundedTime = -10f;
         }
 
+        // ===== NEMBAK =====
         if (Input.GetMouseButtonDown(0) && !overUI) needsAnticipation = true;
 
         if (wantShoot && Time.time >= nextFireTime)
@@ -105,27 +135,21 @@ public class PlayerController : MonoBehaviour
     }
 
     // ===== DETEKSI TANAH =====
-    private bool IsGroundContact(Collision2D collision)
+    // Menyimpan SEMUA collider yang diinjak dari atas. Lepas dari satu collider
+    // tidak membuat isGrounded false kalau masih ada yang lain.
+    private void UpdateContact(Collision2D collision)
     {
+        bool fromAbove = false;
         foreach (ContactPoint2D p in collision.contacts)
         {
-            if (p.normal.y > 0.5f) return true;
+            if (p.normal.y > 0.5f) { fromAbove = true; break; }
         }
-        return false;
+
+        if (fromAbove) groundContacts.Add(collision.collider);
+        else groundContacts.Remove(collision.collider);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (IsGroundContact(collision)) isGrounded = true;
-    }
-
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        if (IsGroundContact(collision)) isGrounded = true;
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        isGrounded = false;
-    }
+    private void OnCollisionEnter2D(Collision2D collision) { UpdateContact(collision); }
+    private void OnCollisionStay2D(Collision2D collision)  { UpdateContact(collision); }
+    private void OnCollisionExit2D(Collision2D collision)  { groundContacts.Remove(collision.collider); }
 }

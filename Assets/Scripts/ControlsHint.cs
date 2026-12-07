@@ -11,7 +11,7 @@ public class ControlsHint : MonoBehaviour
     public TMP_Text shootText;
 
     [Header("Tahap 2: Padamkan Api")]
-    public CanvasGroup fireGroup;       // FireHint (HARUS di luar ControlsHint)
+    public CanvasGroup fireGroup;       // FireHint (harus di luar ControlsHint)
     public GameObject targetFire;       // api aktif di scene yang jadi target tutorial
 
     [Header("Pengaturan")]
@@ -20,9 +20,13 @@ public class ControlsHint : MonoBehaviour
     public float fadeDuration = 1f;
 
     private bool moved, jumped, shot, stage1Done;
+    private bool targetWasAssigned;
+    private bool hidden;
 
     void Start()
     {
+        targetWasAssigned = (targetFire != null);
+
         if (fireGroup != null)
         {
             fireGroup.alpha = 0f;
@@ -32,6 +36,13 @@ public class ControlsHint : MonoBehaviour
 
     void Update()
     {
+        // Mati atau menang sebelum tutorial selesai: sembunyikan semuanya
+        if (GameManager.IsGameOver)
+        {
+            HideAll();
+            return;
+        }
+
         if (stage1Done) return;
 
         if (!moved && Input.GetAxisRaw("Horizontal") != 0)
@@ -61,6 +72,22 @@ public class ControlsHint : MonoBehaviour
         }
     }
 
+    void HideAll()
+    {
+        if (hidden) return;
+        hidden = true;
+
+        StopAllCoroutines();
+
+        if (group != null) group.alpha = 0f;
+
+        if (fireGroup != null)
+        {
+            fireGroup.alpha = 0f;
+            fireGroup.gameObject.SetActive(false);
+        }
+    }
+
     void MarkDone(TMP_Text t)
     {
         if (t == null) return;
@@ -70,14 +97,15 @@ public class ControlsHint : MonoBehaviour
 
     IEnumerator RunStages()
     {
-        // Tahap 1 selesai: tunggu sebentar, lalu fade (objek TIDAK dimatiin)
+        // Tahap 1 selesai: tunggu sebentar, lalu fade (objek tidak dimatikan)
         yield return new WaitForSecondsRealtime(fadeDelay);
         yield return Fade(group, 1f, 0f);
 
-        // Tahap 2
+        // Tahap 2: dilewati kalau api target sudah padam atau tidak ada
         if (targetFire == null)
         {
-            Debug.LogWarning("ControlsHint: Target Fire kosong, tahap 2 dilewati.");
+            if (!targetWasAssigned)
+                Debug.LogWarning("ControlsHint: Target Fire kosong, tahap 2 dilewati.");
             yield break;
         }
         if (fireGroup == null)
@@ -89,7 +117,7 @@ public class ControlsHint : MonoBehaviour
         fireGroup.gameObject.SetActive(true);
         yield return Fade(fireGroup, 0f, 1f);
 
-        // Tunggu sampai api target padam (objek Fire menghancurkan dirinya saat padam)
+        // Tunggu sampai api target padam
         while (targetFire != null)
             yield return null;
 

@@ -13,6 +13,16 @@ public class GameManager : MonoBehaviour
     public GameObject winPanel;
     public TMP_Text hintText;
 
+    [Header("Jeda Sebelum Panel")]
+    public float loseDelay = 0.8f;       // lama jeda saat kalah
+    public float winDelay = 0.5f;        // lama jeda saat menang
+    [Range(0.05f, 1f)]
+    public float loseSlowMo = 0.3f;      // kecepatan game saat jeda kalah (1 = normal)
+
+    [Header("Panel Kalah")]
+    public TMP_Text loseTipText;
+    [TextArea(2, 4)] public string[] loseTips;
+
     [Header("Insight Card (isi berbeda tiap level)")]
     public TMP_Text insightTitleText;
     public TMP_Text insightBodyText;
@@ -22,7 +32,7 @@ public class GameManager : MonoBehaviour
     [TextArea(2, 6)] public string insightMitigation;
 
     [Header("Tombol")]
-    public GameObject nextButton;     // disembunyikan di level terakhir
+    public GameObject nextButton;
     public bool isLastLevel = false;
 
     [Header("Scene")]
@@ -57,9 +67,9 @@ public class GameManager : MonoBehaviour
     {
         if (ended) return;
         ended = true;
-        IsGameOver = true;
-        if (losePanel != null) losePanel.SetActive(true);
-        Time.timeScale = 0f;
+        IsGameOver = true;     // kontrol pemain langsung mati
+
+        StartCoroutine(ShowEnd(false));
     }
 
     // ===== Kondisi menang =====
@@ -76,19 +86,42 @@ public class GameManager : MonoBehaviour
         ended = true;
         IsGameOver = true;
 
-        // Isi Insight Card
-        if (insightTitleText != null) insightTitleText.text = insightTitle;
-        if (insightBodyText != null) insightBodyText.text = insightBody;
-        if (insightMitigationText != null) insightMitigationText.text = insightMitigation;
+        StartCoroutine(ShowEnd(true));
+    }
 
-        if (nextButton != null) nextButton.SetActive(!isLastLevel);
+    IEnumerator ShowEnd(bool win)
+    {
+        // 1. jeda singkat: kalah = slow motion, menang = normal
+        Time.timeScale = win ? 1f : loseSlowMo;
+        yield return new WaitForSecondsRealtime(win ? winDelay : loseDelay);
 
-        // Sembunyikan player asli, soalnya di panel sudah ada versi UI-nya
+        // 2. bekukan game, lalu tampilkan panel (panel fade in sendiri lewat WinPanelUI)
+        Time.timeScale = 0f;
+        HidePlayer();
+
+        if (win)
+        {
+            if (insightTitleText != null) insightTitleText.text = insightTitle;
+            if (insightBodyText != null) insightBodyText.text = insightBody;
+            if (insightMitigationText != null) insightMitigationText.text = insightMitigation;
+            if (nextButton != null) nextButton.SetActive(!isLastLevel);
+
+            if (winPanel != null) winPanel.SetActive(true);
+        }
+        else
+        {
+            if (loseTipText != null && loseTips != null && loseTips.Length > 0)
+                loseTipText.text = loseTips[Random.Range(0, loseTips.Length)];
+
+            if (losePanel != null) losePanel.SetActive(true);
+        }
+    }
+
+    // Player asli disembunyikan, karena panel punya versi UI-nya sendiri
+    void HidePlayer()
+    {
         PlayerController pc = FindFirstObjectByType<PlayerController>();
         if (pc != null) pc.gameObject.SetActive(false);
-
-        if (winPanel != null) winPanel.SetActive(true);
-        Time.timeScale = 0f;
     }
 
     void ShowHint(string message)
@@ -123,5 +156,15 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(menuScene);
+    }
+
+    public void QuitGame()
+    {
+        Time.timeScale = 1f;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }

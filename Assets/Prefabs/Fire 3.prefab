@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 925352487874099516}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.05, z: 0}
+  m_LocalPosition: {x: -0.03, y: 0.05, z: 0}
   m_LocalScale: {x: 0.7, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4863,7 +4863,7 @@ Transform:
   m_GameObject: {fileID: 1348201073374088312}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.05, z: 0}
+  m_LocalPosition: {x: -0.03, y: 0.05, z: 0}
   m_LocalScale: {x: 0.7, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9914,5 +9914,5 @@ MonoBehaviour:
   flickerSpeed: 8
   flickerAmount: 0
   minScale: 0.3
-  embers: {fileID: 4497137464509112282}
-  smoke: {fileID: 1483995400348273555}
+  embers: {fileID: 0}
+  smoke: {fileID: 0}
