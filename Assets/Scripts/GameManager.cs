@@ -16,6 +16,10 @@ public class GameManager : MonoBehaviour
     public float deathFadeTime = 0.4f;
     public float respawnPause = 0.15f;        // diam sebentar dalam gelap sebelum terang lagi
 
+    [Header("Napas (kalah)")]                 // BARU
+    public int maxBreaths = 5;                // jatah mati berturut-turut sebelum kalah
+    public string gameOverScene = "GameOver";
+
     [Header("Menang")]
     public float winDelay = 0.3f;
     public float winFadeTime = 0.8f;
@@ -28,6 +32,11 @@ public class GameManager : MonoBehaviour
     public string menuScene = "MainMenu";
     public bool isLastLevel = false;
 
+    // BARU: disimpan static supaya tidak hilang saat scene di-reload
+    public static int DeathsInRow = 0;
+    public static string FailedLevel = "";    // level yang gagal, dipakai tombol RETRY
+    private static string lastSceneName = "";
+
     private int firesLeft = 0;
     private bool ended = false;
     private Coroutine hintRoutine;
@@ -35,15 +44,38 @@ public class GameManager : MonoBehaviour
     private PlayerController playerCtrl;
     private Vector2 respawnPoint;
 
+    // BARU: sisa napas (dipakai tampilan napas nanti)
+    public int BreathsLeft
+    {
+        get { return Mathf.Max(0, maxBreaths - DeathsInRow); }
+    }
+
+    // BARU: hitungan mati kembali ke 0
+    public static void ResetDeaths()
+    {
+        DeathsInRow = 0;
+        lastSceneName = "";
+    }
+
     void Awake()
     {
         Instance = this;
         IsGameOver = false;
         Time.timeScale = 1f;
+
+        // BARU: masuk level yang berbeda dari sebelumnya = hitungan mulai dari 0
+        string current = SceneManager.GetActiveScene().name;
+        if (current != lastSceneName)
+        {
+            DeathsInRow = 0;
+            lastSceneName = current;
+        }
     }
 
     void Start()
     {
+        SaveSystem.EnterScene(SceneManager.GetActiveScene().name);
+
         if (hintText != null) hintText.gameObject.SetActive(false);
 
         // posisi awal pemain = checkpoint pertama
@@ -61,6 +93,7 @@ public class GameManager : MonoBehaviour
     {
         if (onlyForward && point.x <= respawnPoint.x) return;
         respawnPoint = point;
+        DeathsInRow = 0;                    // BARU: checkpoint baru = napas pulih
     }
 
     // ===== Mati =====
@@ -70,6 +103,8 @@ public class GameManager : MonoBehaviour
         ended = true;
         IsGameOver = true;                  // kontrol pemain langsung mati
 
+        DeathsInRow++;                      // BARU: satu napas habis
+
         StartCoroutine(DeathRoutine());
     }
 
@@ -77,6 +112,14 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = deathSlowMo;
         yield return new WaitForSecondsRealtime(deathDelay);
+
+        // BARU: napas habis semua -> layar kalah
+        if (DeathsInRow >= maxBreaths)
+        {
+            FailedLevel = SceneManager.GetActiveScene().name;
+            GoTo(gameOverScene, deathFadeTime);
+            yield break;
+        }
 
         // tanpa checkpoint: reload scene seperti biasa
         if (!useCheckpoints || playerCtrl == null)

@@ -17,5 +17,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level2.unity
     guid: 7b51e64206d56124ba8cf9449508a995
+  - enabled: 1
+    path: Assets/Scenes/Story.unity
+    guid: a983d120c0d0ea34eab147f12bec4120
+  - enabled: 1
+    path: Assets/Scenes/GameOver.unity
+    guid: 144139de0681d274fbb96f8228973345
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

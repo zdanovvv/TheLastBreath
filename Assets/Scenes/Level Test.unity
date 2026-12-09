@@ -214,7 +214,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &88672970
 RectTransform:
   m_ObjectHideFlags: 0
@@ -308,7 +308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCChase
   player: {fileID: 0}
-  runSpeed: 4
+  runSpeed: 3
   direction: 1
   acceleration: 20
   startRunning: 0
@@ -7115,6 +7115,7 @@ MonoBehaviour:
   jumpForce: 7
   coyoteTime: 0.12
   jumpBufferTime: 0.12
+  grabSpeedMultiplier: 0.5
   waterPrefab: {fileID: 2141352017441516414, guid: 19dde2d1e6d21a145a3f1306d282f978, type: 3}
   firePoint: {fileID: 640087023}
   anticipationDelay: 0.19
@@ -8478,21 +8479,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c170984855c87fe48af744fd7dfa69e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  losePanel: {fileID: 88672969}
-  winPanel: {fileID: 1663707352}
+  useCheckpoints: 0
+  deathDelay: 0.7
+  deathSlowMo: 0.35
+  deathFadeTime: 0.4
+  respawnPause: 0.15
+  winDelay: 0.3
+  winFadeTime: 0.8
   hintText: {fileID: 0}
-  insightTitleText: {fileID: 1390070404}
-  insightBodyText: {fileID: 445121161}
-  insightMitigationText: {fileID: 291386128}
-  insightTitle: 'INSIGHT CARD: FOREST FIRE'
-  insightBody: Kebakaran hutan sering disebabkan oleh kelalaian manusia, seperti
-    membuang puntung rokok sembarangan atau pembukaan lahan dengan membakar.
-  insightMitigation: 'Mitigasi : Selalu pastikan api padam sepenuhnya sebelum meninggalkan
-    hutan, dan laporkan segera ketika melihat kepulan asap'
-  nextButton: {fileID: 1250635366}
-  isLastLevel: 0
   nextScene: Level2
   menuScene: MainMenu
+  isLastLevel: 0
 --- !u!4 &609833415
 Transform:
   m_ObjectHideFlags: 0
@@ -14601,9 +14598,9 @@ RectTransform:
   - {fileID: 1621916333}
   m_Father: {fileID: 370430693}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 556.34247, y: -77.13825}
   m_SizeDelta: {x: 350, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &988465167
@@ -20921,9 +20918,9 @@ RectTransform:
   - {fileID: 1000984666}
   m_Father: {fileID: 370430693}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 930.57074, y: -77.13825}
   m_SizeDelta: {x: 350, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1250635368
@@ -22499,9 +22496,9 @@ RectTransform:
   - {fileID: 335200176}
   m_Father: {fileID: 370430693}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 182.11415, y: -77.13825}
   m_SizeDelta: {x: 350, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1435526233
@@ -23491,7 +23488,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1663707353
 RectTransform:
   m_ObjectHideFlags: 0

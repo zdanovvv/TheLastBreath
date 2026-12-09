@@ -8514,6 +8514,8 @@ MonoBehaviour:
   deathSlowMo: 0.35
   deathFadeTime: 0.4
   respawnPause: 0.15
+  maxBreaths: 5
+  gameOverScene: GameOver
   winDelay: 0.5
   winFadeTime: 0.8
   hintText: {fileID: 0}
