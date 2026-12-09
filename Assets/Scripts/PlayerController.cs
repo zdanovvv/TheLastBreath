@@ -5,12 +5,17 @@ using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour
 {
+    public enum InteractionMode { None, Channel, Grab }
+
     public float speed = 3f;
     public float jumpForce = 7f;
 
     [Header("Kenyamanan Lompat")]
-    public float coyoteTime = 0.12f;       // masih bisa lompat sesaat setelah lepas dari tanah
-    public float jumpBufferTime = 0.12f;   // space yang agak kecepetan tetap dihitung
+    public float coyoteTime = 0.12f;
+    public float jumpBufferTime = 0.12f;
+
+    [Header("Interaksi")]
+    public float grabSpeedMultiplier = 0.5f;   // kecepatan jalan saat menggeser batu
 
     [Header("Mekanik Nembak (Nyembur)")]
     public GameObject waterPrefab;
@@ -20,6 +25,10 @@ public class PlayerController : MonoBehaviour
     public float spraySpread = 0.4f;
     public float shootLockTime = 0.2f;
 
+    // ===== Status yang bisa dibaca script lain =====
+    public InteractionMode Interaction { get; private set; }
+    public bool IsGrounded { get { return isGrounded; } }
+
     private Rigidbody2D rb;
     private Animator anim;
     private bool isGrounded;
@@ -28,6 +37,8 @@ public class PlayerController : MonoBehaviour
     private float nextFireTime = 0f;
     private float shootLockUntil = 0f;
     private bool needsAnticipation = false;
+    private bool hasPushParam;
+    private object interactionOwner;
 
     // deteksi tanah
     private readonly HashSet<Collider2D> groundContacts = new HashSet<Collider2D>();
@@ -38,55 +49,69 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+
+        if (anim != null && anim.runtimeAnimatorController != null)
+        {
+            foreach (AnimatorControllerParameter p in anim.parameters)
+                if (p.type == AnimatorControllerParameterType.Bool && p.name == "isPush")
+                    hasPushParam = true;
+        }
     }
 
     void Update()
     {
         if (GameManager.IsGameOver || PauseManager.IsPaused)
         {
-            moveInput = 0f;     // berhenti gerak selama jeda
+            moveInput = 0f;
             return;
         }
 
-        // buang collider yang sudah hilang / dimatikan (misal platform yang jatuh)
         groundContacts.RemoveWhere(c => c == null || !c.enabled || !c.gameObject.activeInHierarchy);
         isGrounded = groundContacts.Count > 0;
         if (isGrounded) lastGroundedTime = Time.time;
 
         moveInput = Input.GetAxisRaw("Horizontal");
 
+        bool channel = Interaction == InteractionMode.Channel;
+        bool grab = Interaction == InteractionMode.Grab;
+        bool free = Interaction == InteractionMode.None;
+
         bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-        bool wantShoot = Input.GetMouseButton(0) && !overUI;
+        bool wantShoot = free && Input.GetMouseButton(0) && !overUI;
 
         if (anim != null)
         {
             anim.SetBool("isGrounded", isGrounded);
-            anim.SetBool("isRun", moveInput != 0);
+            anim.SetBool("isRun", moveInput != 0 && !channel && !(grab && hasPushParam));
             anim.SetBool("isShoot", wantShoot);
+            if (hasPushParam) anim.SetBool("isPush", grab);
         }
 
-        if (moveInput > 0 && !facingRight) Flip();
-        else if (moveInput < 0 && facingRight) Flip();
+        // hadap: dikunci saat berinteraksi
+        if (free)
+        {
+            if (moveInput > 0 && !facingRight) Flip();
+            else if (moveInput < 0 && facingRight) Flip();
+        }
 
         // ===== LOMPAT =====
-        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space))
+        if (free && (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space)))
             lastJumpPressTime = Time.time;
 
         bool canJump = (Time.time - lastGroundedTime) <= coyoteTime && rb.linearVelocity.y <= 0.1f;
         bool jumpRequested = (Time.time - lastJumpPressTime) <= jumpBufferTime;
 
-        if (canJump && jumpRequested)
+        if (free && canJump && jumpRequested)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             if (anim != null) anim.SetTrigger("jump");
 
-            // cegah lompat ganda
             lastJumpPressTime = -10f;
             lastGroundedTime = -10f;
         }
 
         // ===== NEMBAK =====
-        if (Input.GetMouseButtonDown(0) && !overUI) needsAnticipation = true;
+        if (free && Input.GetMouseButtonDown(0) && !overUI) needsAnticipation = true;
 
         if (wantShoot && Time.time >= nextFireTime)
         {
@@ -120,10 +145,38 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (Time.time >= shootLockUntil)
-        {
-            rb.linearVelocity = new Vector2(moveInput * speed, rb.linearVelocity.y);
-        }
+        if (Time.time < shootLockUntil) return;
+
+        float vx = moveInput * speed;
+        if (Interaction == InteractionMode.Channel) vx = 0f;
+        else if (Interaction == InteractionMode.Grab) vx *= grabSpeedMultiplier;
+
+        rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y);
+    }
+
+    // ===== Interaksi (dipanggil oleh tiang, batu, dll) =====
+    // faceTarget: objek yang harus dihadap saat interaksi dimulai
+    public void BeginInteraction(object owner, InteractionMode mode, Transform faceTarget = null)
+    {
+        bool isNew = interactionOwner != owner;
+        interactionOwner = owner;
+        Interaction = mode;
+
+        if (isNew && faceTarget != null) FaceTowards(faceTarget.position.x);
+    }
+
+    // hanya pemilik interaksi yang bisa mengakhirinya
+    public void EndInteraction(object owner)
+    {
+        if (interactionOwner != owner) return;
+        interactionOwner = null;
+        Interaction = InteractionMode.None;
+    }
+
+    public void FaceTowards(float worldX)
+    {
+        if (worldX < transform.position.x && facingRight) Flip();
+        else if (worldX > transform.position.x && !facingRight) Flip();
     }
 
     void Flip()
@@ -135,8 +188,6 @@ public class PlayerController : MonoBehaviour
     }
 
     // ===== DETEKSI TANAH =====
-    // Menyimpan SEMUA collider yang diinjak dari atas. Lepas dari satu collider
-    // tidak membuat isGrounded false kalau masih ada yang lain.
     private void UpdateContact(Collision2D collision)
     {
         bool fromAbove = false;
@@ -152,4 +203,23 @@ public class PlayerController : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision) { UpdateContact(collision); }
     private void OnCollisionStay2D(Collision2D collision)  { UpdateContact(collision); }
     private void OnCollisionExit2D(Collision2D collision)  { groundContacts.Remove(collision.collider); }
+
+        public void Respawn(Vector2 position)
+    {
+        gameObject.SetActive(true);
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+
+        interactionOwner = null;
+        Interaction = InteractionMode.None;
+        shootLockUntil = 0f;
+        needsAnticipation = false;
+        moveInput = 0f;
+        groundContacts.Clear();
+        lastGroundedTime = -10f;
+        lastJumpPressTime = -10f;
+
+        transform.position = position;
+        rb.position = position;
+        rb.linearVelocity = Vector2.zero;
+    }
 }

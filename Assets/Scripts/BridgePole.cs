@@ -38,6 +38,7 @@ public class BridgePole : MonoBehaviour
 
     private Rigidbody2D rb;
     private Transform player;
+    private PlayerController playerCtrl;
     private CanvasGroup promptGroup;
     private float progress;
     private float pushDir = 1f;
@@ -80,15 +81,20 @@ public class BridgePole : MonoBehaviour
     void Start()
     {
         PlayerController pc = FindAnyObjectByType<PlayerController>();
-        if (pc != null) player = pc.transform;
+        if (pc != null)
+        {
+            player = pc.transform;
+            playerCtrl = pc;
+        }
     }
 
     void Update()
     {
-        // setelah mulai roboh, prompt memudar dan hilang
+        // setelah mulai roboh, lepas kunci dan sembunyikan prompt
         if (state != State.Standing)
         {
             progress = 0f;
+            Release();
             UpdatePrompt(false);
             return;
         }
@@ -103,17 +109,25 @@ public class BridgePole : MonoBehaviour
         {
             pushDir = dir;
             progress += Time.deltaTime / holdTime;
+
+            // karakter dikunci diam dan menghadap tiang selama E ditahan
+            if (playerCtrl != null)
+                playerCtrl.BeginInteraction(this, PlayerController.InteractionMode.Channel, transform);
         }
         else
         {
             progress -= Time.deltaTime * releaseSpeed / holdTime;
+            Release();
         }
         progress = Mathf.Clamp01(progress);
 
         UpdatePrompt(inRange);
 
         if (progress >= 1f)
+        {
+            Release();
             StartCoroutine(Fall(pushDir));
+        }
     }
 
     void FixedUpdate()
@@ -123,6 +137,17 @@ public class BridgePole : MonoBehaviour
         // goyang makin kuat seiring bar terisi
         angle = Mathf.Sin(Time.time * 40f) * wobbleAngle * progress;
         rb.MoveRotation(angle);
+    }
+
+    // ===== Kunci karakter =====
+    void Release()
+    {
+        if (playerCtrl != null) playerCtrl.EndInteraction(this);
+    }
+
+    void OnDisable()
+    {
+        Release();
     }
 
     // ===== Pengecekan pemain =====

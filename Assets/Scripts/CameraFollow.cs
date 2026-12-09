@@ -12,6 +12,16 @@ public class CameraFollow : MonoBehaviour
     public float minY = 0f;     // Batas mentok bawah
     public float maxY = 10f;    // Batas mentok atas
 
+        public void SnapToTarget()
+    {
+        if (target == null) return;
+
+        Vector3 p = target.position + offset;
+        p.x = Mathf.Clamp(p.x, minX, maxX);
+        p.y = Mathf.Clamp(p.y, minY, maxY);
+        transform.position = p;
+    }
+    
     void FixedUpdate()
     {
         if (target != null)
