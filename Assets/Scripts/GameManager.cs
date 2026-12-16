@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
     public string gameOverScene = "GameOver";
 
     [Header("Menang")]
+    public bool completesGame = false;        // centang di level TERAKHIR: menandai game sudah tamat
     public float winDelay = 0.3f;
     public float winFadeTime = 0.8f;
 
@@ -159,6 +160,8 @@ public class GameManager : MonoBehaviour
 
         ended = true;
         IsGameOver = true;
+
+        if (completesGame) SaveSystem.MarkCompleted();   // main menu jadi berasap
 
         StartCoroutine(WinRoutine());
     }

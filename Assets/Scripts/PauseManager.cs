@@ -8,8 +8,9 @@ public class PauseManager : MonoBehaviour
 
     [Header("UI")]
     public GameObject pausePanel;      // panel pause (full screen)
-    public GameObject pauseButton;     // tombol pause di kiri atas
-    public GameObject settingsPanel;   // opsional, kosongin kalau belum ada
+    public GameObject pauseCard;       // menu utama pause (disembunyikan saat Options terbuka)
+    public GameObject pauseButton;     // tombol pause di kiri atas (boleh kosong)
+    public GameObject settingsPanel;   // panel Options
 
     [Header("Pengaturan")]
     public KeyCode pauseKey = KeyCode.Escape;
@@ -49,7 +50,7 @@ public class PauseManager : MonoBehaviour
 
         if (Input.GetKeyDown(pauseKey))
         {
-            // Esc saat Settings kebuka = tutup Settings dulu
+            // Esc saat Options kebuka = tutup Options dulu
             if (settingsPanel != null && settingsPanel.activeSelf)
                 CloseSettings();
             else
@@ -65,11 +66,15 @@ public class PauseManager : MonoBehaviour
 
     public void Pause()
     {
+        Debug.Log("Pause() dipanggil");  
         if (IsPaused || GameManager.IsGameOver) return;
 
         IsPaused = true;
         Time.timeScale = 0f;
         AudioListener.pause = true;
+
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (pauseCard != null) pauseCard.SetActive(true);
 
         if (pausePanel != null)
         {
@@ -80,6 +85,8 @@ public class PauseManager : MonoBehaviour
 
     public void Resume()
     {
+        Debug.Log("Resume() dipanggil. IsPaused = " + IsPaused);   // <-- baris baru
+
         if (!IsPaused) return;
 
         IsPaused = false;
@@ -87,29 +94,38 @@ public class PauseManager : MonoBehaviour
         AudioListener.pause = false;
 
         if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (pauseCard != null) pauseCard.SetActive(true);
         if (pausePanel != null) pausePanel.SetActive(false);
     }
 
     public void Restart()
     {
         ResetState();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        if (ScreenFader.Instance != null)
+            ScreenFader.Instance.ReloadScene(0.3f);
+        else
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void BackToMenu()
     {
         ResetState();
-        SceneManager.LoadScene(menuScene);
+        if (ScreenFader.Instance != null)
+            ScreenFader.Instance.GoToScene(menuScene, 0.3f);
+        else
+            SceneManager.LoadScene(menuScene);
     }
 
     public void OpenSettings()
     {
+        if (pauseCard != null) pauseCard.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(true);
     }
 
     public void CloseSettings()
     {
         if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (pauseCard != null) pauseCard.SetActive(true);
     }
 
     void ResetState()
@@ -127,7 +143,7 @@ public class PauseManager : MonoBehaviour
         float t = 0f;
         while (t < fadeTime)
         {
-            t += Time.unscaledDeltaTime;   // tetap jalan walau game dibekukan
+            t += Time.unscaledDeltaTime;
             group.alpha = Mathf.Clamp01(t / fadeTime);
             yield return null;
         }

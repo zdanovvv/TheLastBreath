@@ -9,12 +9,16 @@ public class WaterProjectile : MonoBehaviour
     public float gravityScale = 1.5f;
     public float lifetime = 3f;
 
+    [Header("Jangkauan")]
+    public float extraFlightTime = 0.08f;   // air masih meluncur sedikit lewat titik bidik, biar tidak terasa kepotong
+
     [Header("Damage")]
     public float damage = 1f;          // damage ke pohon terbakar
 
     private Rigidbody2D rb;
     private Vector2 lastPos;
     private bool hit = false;
+    private float dieTime = -1f;            // kapan air menghilang (diisi di Setup)
 
     void Awake()
     {
@@ -39,10 +43,19 @@ public class WaterProjectile : MonoBehaviour
 
         Vector2 velocity = new Vector2(dir.x / t, dir.y / t - 0.5f * g * t);
         rb.linearVelocity = velocity;
+
+        // air hanya terbang sampai titik bidik (maks. Max Range), lalu hilang
+        dieTime = Time.time + t + extraFlightTime;
     }
 
     void Update()
     {
+        if (dieTime > 0f && Time.time >= dieTime)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Vector2 v = rb.linearVelocity;
         if (v.sqrMagnitude > 0.01f)
         {

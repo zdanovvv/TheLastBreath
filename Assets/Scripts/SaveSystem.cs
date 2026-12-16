@@ -14,6 +14,7 @@ public static class SaveSystem
 
     const string LastKey = "lastScene";            // scene terakhir yang dimainkan
     const string UnlockedKey = "unlockedChapter";  // chapter tertinggi yang sudah terbuka
+    const string CompletedKey = "gameCompleted";   // sudah pernah tamat? (1 = ya)
 
     public static int ChapterCount { get { return Chapters.Length; } }
 
@@ -85,8 +86,23 @@ public static class SaveSystem
         PlayerPrefs.Save();
     }
 
+    // Sudah pernah menamatkan game? (dipakai main menu: bara merah -> asap abu-abu)
+    public static bool GameCompleted
+    {
+        get { return PlayerPrefs.GetInt(CompletedKey, 0) == 1; }
+    }
+
+    // Dipanggil GameManager saat level terakhir selesai
+    public static void MarkCompleted()
+    {
+        PlayerPrefs.SetInt(CompletedKey, 1);
+        PlayerPrefs.Save();
+    }
+
     // Hapus progres (Mulai dari awal).
     // Sengaja TIDAK pakai DeleteAll supaya pengaturan volume/fullscreen tetap aman.
+    // Status "sudah tamat" juga sengaja TIDAK dihapus: menu tetap berasap setelah NEW GAME.
+    // Kalau mau ikut direset, tambahkan: PlayerPrefs.DeleteKey(CompletedKey);
     public static void ResetAll()
     {
         PlayerPrefs.DeleteKey(LastKey);

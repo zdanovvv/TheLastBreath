@@ -181,7 +181,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaterProjectile
   speed: 10
-  maxRange: 6
+  maxRange: 2.5
   gravityScale: 1.5
   lifetime: 3
+  extraFlightTime: 0.08
   damage: 1

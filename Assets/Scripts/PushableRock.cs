@@ -17,6 +17,12 @@ public class PushableRock : MonoBehaviour
     public bool resetIfFallen = true;
     public float fallY = -15f;
 
+    [Header("Kunci di tujuan (opsional)")]
+    public bool lockAtTarget = false;      // true = batu terkunci permanen kalau sudah sampai Lock X
+    public float lockX = 0f;               // posisi X (world) batu di tujuan
+    public bool pushToRight = true;        // batu didorong ke kanan? (false = ke kiri)
+
+    private bool locked;
     private Rigidbody2D rb;
     private Collider2D col;
     private PlayerController playerCtrl;
@@ -61,6 +67,20 @@ public class PushableRock : MonoBehaviour
             return;
         }
 
+        // batu sudah di tujuan: tulisan hilang, batu tidak bisa digenggam lagi
+        if (locked)
+        {
+            UpdatePrompt(false);
+            return;
+        }
+
+        if (lockAtTarget && ReachedTarget())
+        {
+            LockInPlace();
+            UpdatePrompt(false);
+            return;
+        }
+
         bool blocked = GameManager.IsGameOver || PauseManager.IsPaused;
         bool inRange = !blocked && PlayerInRange();
         bool holding = inRange && Input.GetKey(interactKey);
@@ -79,6 +99,21 @@ public class PushableRock : MonoBehaviour
             // batu mengikuti kecepatan jalan pemain (didorong maupun ditarik)
             rb.linearVelocity = new Vector2(playerRb.linearVelocity.x, rb.linearVelocity.y);
         }
+    }
+
+    // ===== Kunci di tujuan =====
+    bool ReachedTarget()
+    {
+        return pushToRight ? transform.position.x >= lockX
+                           : transform.position.x <= lockX;
+    }
+
+    void LockInPlace()
+    {
+        Release();                 // lepas genggaman dulu (kalau lagi dipegang)
+        locked = true;
+        LockX(true);               // kunci sumbu X selamanya
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
     }
 
     // ===== Genggam / lepas =====
@@ -137,5 +172,12 @@ public class PushableRock : MonoBehaviour
         Gizmos.color = Color.cyan;
         Bounds b = c.bounds;
         Gizmos.DrawWireCube(b.center, new Vector3(b.size.x + grabRange * 2f, verticalTolerance * 2f, 0f));
+
+        // garis kuning = posisi tujuan (Lock X)
+        if (lockAtTarget)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawLine(new Vector3(lockX, b.center.y - 3f, 0f), new Vector3(lockX, b.center.y + 3f, 0f));
+        }
     }
 }

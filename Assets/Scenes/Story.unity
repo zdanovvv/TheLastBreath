@@ -735,11 +735,11 @@ MonoBehaviour:
   storyText: {fileID: 1196549876}
   slides:
   - image: {fileID: -182713894820414116, guid: 42440f2bee350cf4e9045df4c0e6bc51, type: 3}
-    text: Hutan ini dulu hidup.
+    text: This forest was once alive.
   - image: {fileID: -6185584025943451330, guid: 426a63917eae4ac4d90e423001f5c36c, type: 3}
-    text: Lalu api datang, dan mengambil semuanya.
+    text: Then the fire came and took everything.
   - image: {fileID: 5065051081347183668, guid: c8cff493ed03d304faf5d0a341a119f3, type: 3}
-    text: Yang tersisa hanya satu napas terakhir.
+    text: All that remains is one final breath.
   nextScene: Level1
   startDelay: 0.8
   fadeTime: 1

@@ -14,26 +14,40 @@ public class UIEmbers : MonoBehaviour
     public Vector2 lifeRange = new Vector2(2f, 4.5f);
     public float sway = 25f;               // goyang kiri-kanan
 
-    [Header("Warna")]
+    [Header("Warna (bara)")]
     public Color colorA = new Color(1f, 0.45f, 0.1f, 1f);   // oranye kemerahan
     public Color colorB = new Color(1f, 0.8f, 0.3f, 1f);    // kuning
+
+    [Header("Setelah tamat (asap)")]
+    public bool useSmokeWhenCompleted = true;
+    public bool previewSmoke = false;      // centang untuk tes tampilan asap tanpa harus tamat
+    public Color smokeColorA = new Color(0.45f, 0.45f, 0.47f, 1f);   // abu gelap
+    public Color smokeColorB = new Color(0.72f, 0.72f, 0.74f, 1f);   // abu terang
+    public Vector2 smokeSizeRange = new Vector2(14f, 30f);
+    public Vector2 smokeSpeedRange = new Vector2(30f, 70f);          // lebih lambat dari bara
+    public Vector2 smokeLifeRange = new Vector2(3.5f, 6.5f);         // lebih lama
+    public float smokeSway = 45f;          // goyangnya lebih lebar
+    public float smokeMaxAlpha = 0.4f;     // asap lebih transparan
+    public float smokeGrow = 2.2f;         // asap membesar sampai sekian kali lipat
 
     class Ember
     {
         public RectTransform rt;
         public Image img;
-        public float age, life, speed, phase, baseX;
+        public float age, life, speed, phase, baseX, sway, maxAlpha, grow;
         public Color color;
     }
 
     private readonly List<Ember> embers = new List<Ember>();
     private RectTransform area;
     private float spawnTimer;
+    private bool smoke;
 
     void OnEnable()
     {
         area = (RectTransform)transform;
         spawnTimer = 0f;
+        smoke = previewSmoke || (useSmokeWhenCompleted && SaveSystem.GameCompleted);
     }
 
     void OnDisable()
@@ -71,23 +85,31 @@ public class UIEmbers : MonoBehaviour
             float t = e.age / e.life;
             Vector2 pos = e.rt.anchoredPosition;
             pos.y += e.speed * dt;
-            pos.x = e.baseX + Mathf.Sin(e.age * 2f + e.phase) * sway;
+            pos.x = e.baseX + Mathf.Sin(e.age * 2f + e.phase) * e.sway;
             e.rt.anchoredPosition = pos;
 
+            // asap membesar pelan-pelan, bara tetap
+            if (e.grow > 1f)
+                e.rt.localScale = Vector3.one * Mathf.Lerp(1f, e.grow, t);
+
             Color c = e.color;
-            c.a = Mathf.Clamp01(1f - t) * Mathf.Clamp01(e.age * 4f);  // muncul halus, hilang pelan
+            c.a = Mathf.Clamp01(1f - t) * Mathf.Clamp01(e.age * 4f) * e.maxAlpha;  // muncul halus, hilang pelan
             e.img.color = c;
         }
     }
 
     void Spawn()
     {
-        GameObject go = new GameObject("Ember", typeof(RectTransform), typeof(Image));
+        GameObject go = new GameObject(smoke ? "Smoke" : "Ember", typeof(RectTransform), typeof(Image));
         go.transform.SetParent(area, false);
 
         RectTransform rt = go.GetComponent<RectTransform>();
-        float s = Random.Range(sizeRange.x, sizeRange.y);
-        rt.sizeDelta = new Vector2(s, s * Random.Range(1f, 2.2f));   // agak memanjang kayak percikan
+
+        Vector2 sizes = smoke ? smokeSizeRange : sizeRange;
+        float s = Random.Range(sizes.x, sizes.y);
+        // bara memanjang kayak percikan, asap bentuknya hampir kotak
+        float stretch = smoke ? Random.Range(0.9f, 1.3f) : Random.Range(1f, 2.2f);
+        rt.sizeDelta = new Vector2(s, s * stretch);
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.pivot = new Vector2(0.5f, 0.5f);
 
@@ -97,18 +119,25 @@ public class UIEmbers : MonoBehaviour
 
         Image img = go.GetComponent<Image>();
         img.raycastTarget = false;
-        Color c = Color.Lerp(colorA, colorB, Random.value);
+        Color c = smoke ? Color.Lerp(smokeColorA, smokeColorB, Random.value)
+                        : Color.Lerp(colorA, colorB, Random.value);
         c.a = 0f;
         img.color = c;
+
+        Vector2 speeds = smoke ? smokeSpeedRange : speedRange;
+        Vector2 lives = smoke ? smokeLifeRange : lifeRange;
 
         embers.Add(new Ember
         {
             rt = rt,
             img = img,
-            life = Random.Range(lifeRange.x, lifeRange.y),
-            speed = Random.Range(speedRange.x, speedRange.y),
+            life = Random.Range(lives.x, lives.y),
+            speed = Random.Range(speeds.x, speeds.y),
             phase = Random.Range(0f, 6.28f),
             baseX = x,
+            sway = smoke ? smokeSway : sway,
+            maxAlpha = smoke ? smokeMaxAlpha : 1f,
+            grow = smoke ? smokeGrow : 1f,
             color = c
         });
     }

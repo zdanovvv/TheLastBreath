@@ -8262,6 +8262,16 @@ MonoBehaviour:
   sway: 25
   colorA: {r: 1, g: 0.45, b: 0.1, a: 1}
   colorB: {r: 1, g: 0.8, b: 0.3, a: 1}
+  useSmokeWhenCompleted: 1
+  previewSmoke: 0
+  smokeColorA: {r: 0.45, g: 0.45, b: 0.47, a: 1}
+  smokeColorB: {r: 0.72, g: 0.72, b: 0.74, a: 1}
+  smokeSizeRange: {x: 4, y: 8}
+  smokeSpeedRange: {x: 70, y: 170}
+  smokeLifeRange: {x: 2, y: 4.5}
+  smokeSway: 45
+  smokeMaxAlpha: 0.4
+  smokeGrow: 2.2
 --- !u!224 &2095211480
 RectTransform:
   m_ObjectHideFlags: 0
