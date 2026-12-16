@@ -4,12 +4,18 @@ using UnityEngine;
 // Script ini TIDAK perlu ditempel ke objek apa pun.
 public static class SaveSystem
 {
-    // Daftar chapter, urut. Chapter 1 = Level1, Chapter 2 = Level2.
-    // Nanti kalau ada chapter baru, cukup tambah nama scene-nya di sini.
-    public static readonly string[] ChapterScenes = { "Level1", "Level2" };
+    // Daftar chapter. Tiap chapter berisi urutan scene-nya.
+    // Chapter 1 = tutorial (Level1) + level asli (Level2).
+    // Chapter baru: tambah satu baris new[] { ... } di bawahnya.
+    public static readonly string[][] Chapters =
+    {
+        new[] { "Level1", "Level2" },
+    };
 
-    const string LastKey = "lastChapter";         // chapter terakhir yang dimainkan
-    const string UnlockedKey = "unlockedChapter"; // chapter tertinggi yang sudah terbuka
+    const string LastKey = "lastScene";            // scene terakhir yang dimainkan
+    const string UnlockedKey = "unlockedChapter";  // chapter tertinggi yang sudah terbuka
+
+    public static int ChapterCount { get { return Chapters.Length; } }
 
     // Sudah pernah main? (dipakai buat menyalakan tombol Continue)
     public static bool HasSave
@@ -17,40 +23,66 @@ public static class SaveSystem
         get { return PlayerPrefs.HasKey(LastKey); }
     }
 
+    // Scene terakhir yang dimainkan (dipakai tombol CONTINUE)
+    public static string LastScene
+    {
+        get
+        {
+            string s = PlayerPrefs.GetString(LastKey, "");
+            // jaga-jaga kalau nama scene sudah tidak ada di daftar
+            return ChapterOf(s) > 0 ? s : FirstSceneOf(1);
+        }
+    }
+
+    // Chapter dari scene terakhir
     public static int LastChapter
     {
-        get { return Mathf.Clamp(PlayerPrefs.GetInt(LastKey, 1), 1, ChapterScenes.Length); }
+        get
+        {
+            int c = ChapterOf(PlayerPrefs.GetString(LastKey, ""));
+            return c > 0 ? c : 1;
+        }
     }
 
     public static int UnlockedChapter
     {
-        get { return Mathf.Clamp(PlayerPrefs.GetInt(UnlockedKey, 1), 1, ChapterScenes.Length); }
+        get { return Mathf.Clamp(PlayerPrefs.GetInt(UnlockedKey, 1), 1, Chapters.Length); }
     }
 
-    // Nomor chapter (mulai dari 1) -> nama scene
+    // Scene pertama sebuah chapter (nomor chapter mulai dari 1)
+    public static string FirstSceneOf(int chapter)
+    {
+        int i = Mathf.Clamp(chapter, 1, Chapters.Length) - 1;
+        return Chapters[i][0];
+    }
+
+    // Nama lama, tetap ada supaya script lain yang masih memakainya tidak error
     public static string SceneOf(int chapter)
     {
-        int i = Mathf.Clamp(chapter, 1, ChapterScenes.Length) - 1;
-        return ChapterScenes[i];
+        return FirstSceneOf(chapter);
+    }
+
+    // Nomor chapter yang memuat scene ini. 0 kalau bukan scene chapter.
+    public static int ChapterOf(string sceneName)
+    {
+        for (int c = 0; c < Chapters.Length; c++)
+            foreach (string s in Chapters[c])
+                if (s == sceneName) return c + 1;
+        return 0;
     }
 
     // Dipanggil GameManager setiap sebuah level dimulai.
-    // Kalau scene ini adalah chapter, progres otomatis tersimpan.
     public static void EnterScene(string sceneName)
     {
-        for (int i = 0; i < ChapterScenes.Length; i++)
-        {
-            if (ChapterScenes[i] != sceneName) continue;
+        int chapter = ChapterOf(sceneName);
+        if (chapter == 0) return;   // bukan scene chapter (menu, story, game over)
 
-            int chapter = i + 1;
-            PlayerPrefs.SetInt(LastKey, chapter);
+        PlayerPrefs.SetString(LastKey, sceneName);
 
-            if (chapter > PlayerPrefs.GetInt(UnlockedKey, 0))
-                PlayerPrefs.SetInt(UnlockedKey, chapter);
+        if (chapter > PlayerPrefs.GetInt(UnlockedKey, 0))
+            PlayerPrefs.SetInt(UnlockedKey, chapter);
 
-            PlayerPrefs.Save();
-            return;
-        }
+        PlayerPrefs.Save();
     }
 
     // Hapus progres (Mulai dari awal).

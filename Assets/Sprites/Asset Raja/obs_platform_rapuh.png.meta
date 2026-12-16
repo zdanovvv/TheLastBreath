@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: 9c609f0452c96ed48b1fd457abbd7c93
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5138345784395505502
+    second: obs_platform_rapuh_0
+  - first:
+      213: 6253817266659647577
+    second: obs_platform_rapuh_1
+  - first:
+      213: -6812207969301619612
+    second: obs_platform_rapuh_2
+  - first:
+      213: 6768369163031348890
+    second: obs_platform_rapuh_3
+  - first:
+      213: 3375895239001253444
+    second: obs_platform_rapuh_4
+  - first:
+      213: -409567821811341366
+    second: obs_platform_rapuh_5
+  - first:
+      213: -7554135012717105721
+    second: obs_platform_rapuh_6
+  - first:
+      213: 8308892229545212975
+    second: obs_platform_rapuh_7
+  - first:
+      213: 6274539721785004346
+    second: obs_platform_rapuh_8
+  - first:
+      213: 1712447893289227431
+    second: obs_platform_rapuh_9
+  - first:
+      213: 3903165124529353191
+    second: obs_platform_rapuh_10
+  - first:
+      213: -2659813481447967356
+    second: obs_platform_rapuh_11
+  - first:
+      213: -2528968799236649441
+    second: obs_platform_rapuh_12
+  - first:
+      213: 8873570654491579534
+    second: obs_platform_rapuh_13
+  - first:
+      213: 2824908313175292938
+    second: obs_platform_rapuh_14
+  - first:
+      213: 3326259146922411060
+    second: obs_platform_rapuh_15
+  - first:
+      213: -8218604773857362327
+    second: obs_platform_rapuh_16
+  - first:
+      213: -430426892167017010
+    second: obs_platform_rapuh_17
+  - first:
+      213: -7509298302784789432
+    second: obs_platform_rapuh_18
+  - first:
+      213: -4314236257279146417
+    second: obs_platform_rapuh_19
+  - first:
+      213: 7486219096925336470
+    second: obs_platform_rapuh_20
+  - first:
+      213: 4839934325782015911
+    second: obs_platform_rapuh_21
+  - first:
+      213: -2048443714564522998
+    second: obs_platform_rapuh_22
+  - first:
+      213: 5322949314375797738
+    second: obs_platform_rapuh_23
+  - first:
+      213: -2806185008974626871
+    second: obs_platform_rapuh_24
+  - first:
+      213: -1604774084848163037
+    second: obs_platform_rapuh_25
+  - first:
+      213: -1456064545664760667
+    second: obs_platform_rapuh_26
+  - first:
+      213: -8642014795856489561
+    second: obs_platform_rapuh_27
+  - first:
+      213: 3888860674531328486
+    second: obs_platform_rapuh_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: obs_platform_rapuh_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 25
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a0eaf3bbbde0b8b0800000000000000
+      internalID: -5138345784395505502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 25
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 950e37d7ba50ac650800000000000000
+      internalID: 6253817266659647577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_2
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 25
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c11bdc1fc2671a0800000000000000
+      internalID: -6812207969301619612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 39
+        width: 28
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a960137b4e31eed50800000000000000
+      internalID: 6768369163031348890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_4
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 25
+        width: 37
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4462a9765d699de20800000000000000
+      internalID: 3375895239001253444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 25
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7218d6c3ce05af0800000000000000
+      internalID: -409567821811341366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_6
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 38
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cde7adba325a2790800000000000000
+      internalID: -7554135012717105721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_7
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 25
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2cbb0bd57d1f4370800000000000000
+      internalID: 8308892229545212975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_8
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 25
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31d21e02a4a31750800000000000000
+      internalID: 6274539721785004346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_9
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 41
+        width: 28
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4ded73946d3c710800000000000000
+      internalID: 1712447893289227431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_10
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 38
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1f34b3004da2630800000000000000
+      internalID: 3903165124529353191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_11
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 25
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485bf7d1bb1761bd0800000000000000
+      internalID: -2659813481447967356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 55
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e0471b64c47ecd0800000000000000
+      internalID: -2528968799236649441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_13
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 0
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e841d4efe71452b70800000000000000
+      internalID: 8873570654491579534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 44
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c7cd1d427143720800000000000000
+      internalID: 2824908313175292938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_15
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 12
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4344433221f392e20800000000000000
+      internalID: 3326259146922411060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_16
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 0
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ef6e09086a1fd80800000000000000
+      internalID: -8218604773857362327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_17
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 44
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecd0c96a501d60af0800000000000000
+      internalID: -430426892167017010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_18
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 11
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 844a116cafc99c790800000000000000
+      internalID: -7509298302784789432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_19
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 0
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4604c75bf0c024c0800000000000000
+      internalID: -4314236257279146417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_20
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 44
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693fafeda9464e760800000000000000
+      internalID: 7486219096925336470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_21
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 8
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afe47050a6ea2340800000000000000
+      internalID: 4839934325782015911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_22
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0cfff27b477293e0800000000000000
+      internalID: -2048443714564522998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_23
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 44
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb47c0033aeed940800000000000000
+      internalID: 5322949314375797738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_24
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 0
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf7a062a9d6e09d0800000000000000
+      internalID: -2806185008974626871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_25
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 0
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3276fd7e872bab9e0800000000000000
+      internalID: -1604774084848163037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_26
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a48c91a2050bcbe0800000000000000
+      internalID: -1456064545664760667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_27
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 0
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3dd4d9455611880800000000000000
+      internalID: -8642014795856489561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obs_platform_rapuh_28
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e10d6eed2208f530800000000000000
+      internalID: 3888860674531328486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      obs_platform_rapuh_0: -5138345784395505502
+      obs_platform_rapuh_1: 6253817266659647577
+      obs_platform_rapuh_10: 3903165124529353191
+      obs_platform_rapuh_11: -2659813481447967356
+      obs_platform_rapuh_12: -2528968799236649441
+      obs_platform_rapuh_13: 8873570654491579534
+      obs_platform_rapuh_14: 2824908313175292938
+      obs_platform_rapuh_15: 3326259146922411060
+      obs_platform_rapuh_16: -8218604773857362327
+      obs_platform_rapuh_17: -430426892167017010
+      obs_platform_rapuh_18: -7509298302784789432
+      obs_platform_rapuh_19: -4314236257279146417
+      obs_platform_rapuh_2: -6812207969301619612
+      obs_platform_rapuh_20: 7486219096925336470
+      obs_platform_rapuh_21: 4839934325782015911
+      obs_platform_rapuh_22: -2048443714564522998
+      obs_platform_rapuh_23: 5322949314375797738
+      obs_platform_rapuh_24: -2806185008974626871
+      obs_platform_rapuh_25: -1604774084848163037
+      obs_platform_rapuh_26: -1456064545664760667
+      obs_platform_rapuh_27: -8642014795856489561
+      obs_platform_rapuh_28: 3888860674531328486
+      obs_platform_rapuh_3: 6768369163031348890
+      obs_platform_rapuh_4: 3375895239001253444
+      obs_platform_rapuh_5: -409567821811341366
+      obs_platform_rapuh_6: -7554135012717105721
+      obs_platform_rapuh_7: 8308892229545212975
+      obs_platform_rapuh_8: 6274539721785004346
+      obs_platform_rapuh_9: 1712447893289227431
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

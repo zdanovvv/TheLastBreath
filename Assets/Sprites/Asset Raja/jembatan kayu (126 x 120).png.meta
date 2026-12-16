@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 5c14ac82e66dee343a76c2401d149a3c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -37752698713567231
+    second: jembatan kayu (126 x 120)_0
+  - first:
+      213: 4647278616197397217
+    second: jembatan kayu (126 x 120)_1
+  - first:
+      213: 8327554973508491864
+    second: jembatan kayu (126 x 120)_2
+  - first:
+      213: -5812496353726665026
+    second: jembatan kayu (126 x 120)_3
+  - first:
+      213: 1531935972313950899
+    second: jembatan kayu (126 x 120)_4
+  - first:
+      213: -972421721505202511
+    second: jembatan kayu (126 x 120)_5
+  - first:
+      213: 748384277705573654
+    second: jembatan kayu (126 x 120)_6
+  - first:
+      213: 7280860825912068336
+    second: jembatan kayu (126 x 120)_7
+  - first:
+      213: -8686403277679907346
+    second: jembatan kayu (126 x 120)_8
+  - first:
+      213: 8748836677775470110
+    second: jembatan kayu (126 x 120)_9
+  - first:
+      213: -6253193862342113202
+    second: jembatan kayu (126 x 120)_10
+  - first:
+      213: 1245418399378892217
+    second: jembatan kayu (126 x 120)_11
+  - first:
+      213: -2408879701635083649
+    second: jembatan kayu (126 x 120)_12
+  - first:
+      213: -3390003922026843182
+    second: jembatan kayu (126 x 120)_13
+  - first:
+      213: 6700651816888738239
+    second: jembatan kayu (126 x 120)_14
+  - first:
+      213: -4714510088121379012
+    second: jembatan kayu (126 x 120)_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 23
+        width: 45
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1009ddbde10e97ff0800000000000000
+      internalID: -37752698713567231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_1
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 23
+        width: 46
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eaf6b277437e7040800000000000000
+      internalID: 4647278616197397217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_2
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 23
+        width: 48
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ad28b802b619370800000000000000
+      internalID: 8327554973508491864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_3
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 23
+        width: 50
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe6ed9bc5dd55fa0800000000000000
+      internalID: -5812496353726665026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_4
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 23
+        width: 54
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba6a6876a7824510800000000000000
+      internalID: 1531935972313950899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_5
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 23
+        width: 59
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1befecda8934182f0800000000000000
+      internalID: -972421721505202511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_6
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 23
+        width: 65
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615c024198bc26a00800000000000000
+      internalID: 748384277705573654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_7
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 23
+        width: 75
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8cb837850da0560800000000000000
+      internalID: 7280860825912068336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_8
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 19
+        width: 83
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeda912dd32b37780800000000000000
+      internalID: -8686403277679907346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_9
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 6
+        width: 92
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1e27b8ea9c1a6970800000000000000
+      internalID: 8748836677775470110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_10
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 1
+        width: 97
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48027320513839a0800000000000000
+      internalID: -6253193862342113202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_11
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 0
+        width: 99
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5e6bb8f6d984110800000000000000
+      internalID: 1245418399378892217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_12
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 2
+        width: 101
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7254659ca0f19ed0800000000000000
+      internalID: -2408879701635083649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_13
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 1
+        width: 99
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3b868d46944f0d0800000000000000
+      internalID: -3390003922026843182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_14
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 1
+        width: 104
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1aa3d635f7dfc50800000000000000
+      internalID: 6700651816888738239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jembatan kayu (126 x 120)_15
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 1
+        width: 99
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37978bad02b29eb0800000000000000
+      internalID: -4714510088121379012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jembatan kayu (126 x 120)_0: -37752698713567231
+      jembatan kayu (126 x 120)_1: 4647278616197397217
+      jembatan kayu (126 x 120)_10: -6253193862342113202
+      jembatan kayu (126 x 120)_11: 1245418399378892217
+      jembatan kayu (126 x 120)_12: -2408879701635083649
+      jembatan kayu (126 x 120)_13: -3390003922026843182
+      jembatan kayu (126 x 120)_14: 6700651816888738239
+      jembatan kayu (126 x 120)_15: -4714510088121379012
+      jembatan kayu (126 x 120)_2: 8327554973508491864
+      jembatan kayu (126 x 120)_3: -5812496353726665026
+      jembatan kayu (126 x 120)_4: 1531935972313950899
+      jembatan kayu (126 x 120)_5: -972421721505202511
+      jembatan kayu (126 x 120)_6: 748384277705573654
+      jembatan kayu (126 x 120)_7: 7280860825912068336
+      jembatan kayu (126 x 120)_8: -8686403277679907346
+      jembatan kayu (126 x 120)_9: 8748836677775470110
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

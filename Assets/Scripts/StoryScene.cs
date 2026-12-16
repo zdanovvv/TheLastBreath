@@ -1,34 +1,48 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 
-// Layar story: teks muncul pelan di layar hitam, lalu lanjut ke scene berikutnya.
-// Klik / Space / Enter = lanjut ke teks berikutnya.  Esc = lewati semua.
+// Layar story: tiap slide = satu gambar + satu kalimat.
+// Muncul pelan, ditahan, memudar, lalu slide berikutnya.
+// Klik / Space / Enter = lanjut.  Esc = lewati semua.
 public class StoryScene : MonoBehaviour
 {
+    [System.Serializable]
+    public class Slide
+    {
+        public Sprite image;
+        [TextArea(2, 5)]
+        public string text;
+    }
+
     [Header("Isi")]
+    public CanvasGroup content;       // wadah gambar + teks (yang di-fade)
+    public Image storyImage;
     public TMP_Text storyText;
-    [TextArea(2, 5)]
-    public string[] lines;                 // satu elemen = satu layar teks
-    public string nextScene = "Level1";    // scene tujuan setelah story selesai
+    public Slide[] slides;
+    public string nextScene = "Level1";
 
     [Header("Waktu (detik)")]
-    public float startDelay = 0.8f;        // jeda gelap sebelum teks pertama
-    public float fadeTime = 1f;            // lama muncul / hilang
-    public float holdTime = 2.5f;          // lama teks ditahan
-    public float gapTime = 0.6f;           // jeda gelap antar teks
+    public float startDelay = 0.8f;   // jeda gelap sebelum slide pertama
+    public float fadeTime = 1f;       // lama muncul / hilang
+    public float holdTime = 3f;       // lama slide ditahan
+    public float gapTime = 0.6f;      // jeda gelap antar slide
 
     private bool skipRequested;
     private bool finished;
 
     IEnumerator Start()
     {
-        storyText.alpha = 0f;
+        content.alpha = 0f;
         yield return new WaitForSecondsRealtime(startDelay);
 
-        foreach (string line in lines)
+        foreach (Slide s in slides)
         {
-            storyText.text = line;
+            storyImage.sprite = s.image;
+            storyImage.enabled = s.image != null;
+            storyText.text = s.text;
+
             yield return Fade(0f, 1f);
             yield return Wait(holdTime);
             yield return Fade(1f, 0f);
@@ -55,10 +69,10 @@ public class StoryScene : MonoBehaviour
         while (t < fadeTime)
         {
             t += Time.unscaledDeltaTime;
-            storyText.alpha = Mathf.Lerp(from, to, t / fadeTime);
+            content.alpha = Mathf.Lerp(from, to, t / fadeTime);
             yield return null;
         }
-        storyText.alpha = to;
+        content.alpha = to;
     }
 
     // Menunggu, tapi berhenti lebih cepat kalau pemain klik / Space / Enter

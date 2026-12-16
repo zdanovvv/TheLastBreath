@@ -12,7 +12,7 @@ public class MenuManager : MonoBehaviour
     // Tombol CONTINUE: lanjut ke chapter terakhir yang dimainkan
     public void ContinueGame()
     {
-        Load(SaveSystem.SceneOf(SaveSystem.LastChapter));
+        Load(SaveSystem.LastScene);
     }
 
     // Tombol NEW GAME: kalau sudah ada progres, tanya dulu

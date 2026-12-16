@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: c9adaac36d83e03418338ef754cf76b4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1935881514296446597
+    second: phon tumbang (126 x 104)_0
+  - first:
+      213: 3070402330132188053
+    second: phon tumbang (126 x 104)_1
+  - first:
+      213: -7854560054664605142
+    second: phon tumbang (126 x 104)_2
+  - first:
+      213: -6385933216122223858
+    second: phon tumbang (126 x 104)_3
+  - first:
+      213: -7257695515137241880
+    second: phon tumbang (126 x 104)_4
+  - first:
+      213: -8690007417680508362
+    second: phon tumbang (126 x 104)_5
+  - first:
+      213: -7100743213619140647
+    second: phon tumbang (126 x 104)_6
+  - first:
+      213: 3514182407515583567
+    second: phon tumbang (126 x 104)_7
+  - first:
+      213: -3377532086032635915
+    second: phon tumbang (126 x 104)_8
+  - first:
+      213: -8627608196685986862
+    second: phon tumbang (126 x 104)_9
+  - first:
+      213: 2286423852146323854
+    second: phon tumbang (126 x 104)_10
+  - first:
+      213: 4673852456007326016
+    second: phon tumbang (126 x 104)_11
+  - first:
+      213: -4203632576784723686
+    second: phon tumbang (126 x 104)_12
+  - first:
+      213: -2847806305021071604
+    second: phon tumbang (126 x 104)_13
+  - first:
+      213: -450272179272663424
+    second: phon tumbang (126 x 104)_14
+  - first:
+      213: 8298200653422379575
+    second: phon tumbang (126 x 104)_15
+  - first:
+      213: -144120738444759385
+    second: phon tumbang (126 x 104)_16
+  - first:
+      213: -7216971893847484634
+    second: phon tumbang (126 x 104)_17
+  - first:
+      213: 6008137885019452646
+    second: phon tumbang (126 x 104)_18
+  - first:
+      213: -2160828936650468610
+    second: phon tumbang (126 x 104)_19
+  - first:
+      213: 5635229199155566478
+    second: phon tumbang (126 x 104)_20
+  - first:
+      213: -449094604398334766
+    second: phon tumbang (126 x 104)_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 7
+        width: 63
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b717d1df40e5225e0800000000000000
+      internalID: -1935881514296446597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 7
+        width: 62
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b8f0dc6a24c9a20800000000000000
+      internalID: 3070402330132188053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_2
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 7
+        width: 62
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a225ebade3ffef290800000000000000
+      internalID: -7854560054664605142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_3
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 7
+        width: 62
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03caa5f29b9067a0800000000000000
+      internalID: -6385933216122223858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_4
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 7
+        width: 60
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec8c44c16c774b90800000000000000
+      internalID: -7257695515137241880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_5
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 7
+        width: 57
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ac4a59b44e66780800000000000000
+      internalID: -8690007417680508362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_6
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 7
+        width: 63
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d727f62ba7157d90800000000000000
+      internalID: -7100743213619140647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_7
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 7
+        width: 71
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44b4ebd742e4c030800000000000000
+      internalID: 3514182407515583567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_8
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 7
+        width: 88
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f76a8276789021d0800000000000000
+      internalID: -3377532086032635915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_9
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 0
+        width: 98
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3884f5e04944880800000000000000
+      internalID: -8627608196685986862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_10
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 6
+        width: 103
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81792921620bbf10800000000000000
+      internalID: 2286423852146323854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_11
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 6
+        width: 106
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04957ecab0cdcd040800000000000000
+      internalID: 4673852456007326016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_12
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 29
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a119c767172b9a5c0800000000000000
+      internalID: -4203632576784723686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_13
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 6
+        width: 106
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0fe910014f8a78d0800000000000000
+      internalID: -2847806305021071604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_14
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 17
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e363ea6df40c9f0800000000000000
+      internalID: -450272179272663424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_15
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 7
+        width: 106
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732c72e4781292370800000000000000
+      internalID: 8298200653422379575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_16
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 7
+        width: 39
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aeab34b3fafffdf0800000000000000
+      internalID: -144120738444759385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_17
+      rect:
+        serializedVersion: 2
+        x: 1884
+        y: 19
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6271e39bc4a28db90800000000000000
+      internalID: -7216971893847484634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_18
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 7
+        width: 38
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4b62ee291316350800000000000000
+      internalID: 6008137885019452646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_19
+      rect:
+        serializedVersion: 2
+        x: 2015
+        y: 22
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2509ad7813302e0800000000000000
+      internalID: -2160828936650468610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_20
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 7
+        width: 69
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e879393991b543e40800000000000000
+      internalID: 5635229199155566478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phon tumbang (126 x 104)_21
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 7
+        width: 69
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dcea4236de74c9f0800000000000000
+      internalID: -449094604398334766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      phon tumbang (126 x 104)_0: -1935881514296446597
+      phon tumbang (126 x 104)_1: 3070402330132188053
+      phon tumbang (126 x 104)_10: 2286423852146323854
+      phon tumbang (126 x 104)_11: 4673852456007326016
+      phon tumbang (126 x 104)_12: -4203632576784723686
+      phon tumbang (126 x 104)_13: -2847806305021071604
+      phon tumbang (126 x 104)_14: -450272179272663424
+      phon tumbang (126 x 104)_15: 8298200653422379575
+      phon tumbang (126 x 104)_16: -144120738444759385
+      phon tumbang (126 x 104)_17: -7216971893847484634
+      phon tumbang (126 x 104)_18: 6008137885019452646
+      phon tumbang (126 x 104)_19: -2160828936650468610
+      phon tumbang (126 x 104)_2: -7854560054664605142
+      phon tumbang (126 x 104)_20: 5635229199155566478
+      phon tumbang (126 x 104)_21: -449094604398334766
+      phon tumbang (126 x 104)_3: -6385933216122223858
+      phon tumbang (126 x 104)_4: -7257695515137241880
+      phon tumbang (126 x 104)_5: -8690007417680508362
+      phon tumbang (126 x 104)_6: -7100743213619140647
+      phon tumbang (126 x 104)_7: 3514182407515583567
+      phon tumbang (126 x 104)_8: -3377532086032635915
+      phon tumbang (126 x 104)_9: -8627608196685986862
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

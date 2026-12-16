@@ -4,8 +4,12 @@ using System.Collections;
 public class BurningTree : MonoBehaviour
 {
     [Header("Sprite")]
-    public Sprite healthySprite;       // pohon sehat (muncul setelah api padam)
+    public Sprite healthySprite;       // gambar setelah api padam
     public int sortingOrderAfter = 1;  // urutan render pohon setelah padam
+
+    [Header("Animasi Api")]            // BARU
+    public Sprite[] burnFrames;        // frame pohon terbakar, urut
+    public float frameRate = 8f;       // frame per detik
 
     [Header("Kekuatan Api")]
     public float health = 20f;
@@ -26,17 +30,29 @@ public class BurningTree : MonoBehaviour
     private Coroutine shakeRoutine;
     private float maxHealth;
     private float baseEmission;
+    private float timeOffset;          // BARU: supaya tiap pohon tidak berkedip serempak
 
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
         startPos = transform.position;
         maxHealth = health;
+        timeOffset = Random.value * 10f;   // BARU
 
         if (embers != null) baseEmission = embers.emission.rateOverTime.constant;
 
         if (countsForWin && GameManager.Instance != null)
             GameManager.Instance.RegisterFire();
+    }
+
+    // BARU: ganti-ganti frame api selama pohon masih terbakar
+    void Update()
+    {
+        if (extinguished || sr == null) return;
+        if (burnFrames == null || burnFrames.Length == 0) return;
+
+        int i = (int)((Time.time + timeOffset) * frameRate) % burnFrames.Length;
+        sr.sprite = burnFrames[i];
     }
 
     // Dipanggil oleh WaterProjectile
@@ -69,7 +85,7 @@ public class BurningTree : MonoBehaviour
         if (shakeRoutine != null) StopCoroutine(shakeRoutine);
         transform.position = startPos;
 
-        // Ganti jadi pohon sehat
+        // Ganti ke gambar setelah padam
         if (sr != null)
         {
             if (healthySprite != null) sr.sprite = healthySprite;
