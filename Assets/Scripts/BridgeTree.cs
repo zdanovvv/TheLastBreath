@@ -20,7 +20,8 @@ public class BridgeTree : MonoBehaviour
 
     [Header("Efek (opsional)")]
     public ParticleSystem dust;
-    public AudioSource landSound;
+    public AudioClip landSfx;                       // suara saat roboh / mendarat
+    [Range(0f, 1f)] public float landVolume = 0.9f;
 
     private enum State { Standing, Falling, Fallen }
     private State state = State.Standing;
@@ -132,7 +133,7 @@ public class BridgeTree : MonoBehaviour
             if (dir < 0f) Mirror(dust.transform);
             dust.Play();
         }
-        if (landSound != null) landSound.Play();
+        AudioManager.PlaySfx(landSfx, landVolume, 0.05f);
 
         state = State.Fallen;
     }

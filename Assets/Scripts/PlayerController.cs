@@ -25,6 +25,19 @@ public class PlayerController : MonoBehaviour
     public float spraySpread = 0.4f;
     public float shootLockTime = 0.2f;
 
+    [Header("Suara")]
+    public AudioClip jumpSfx;
+    public AudioClip shootSfx;
+    public AudioClip landSfx;                 // suara mendarat
+    public AudioClip[] footstepSfx;           // isi 2-4 suara langkah, dipilih acak
+    public float footstepInterval = 0.32f;    // jeda antar langkah (detik); makin kecil makin cepat
+
+    [Header("Volume suara (0 = hening, 1 = penuh)")]
+    [Range(0f, 1f)] public float jumpVolume = 0.8f;
+    [Range(0f, 1f)] public float shootVolume = 0.5f;
+    [Range(0f, 1f)] public float landVolume = 0.7f;
+    [Range(0f, 1f)] public float footstepVolume = 0.25f;
+
     // ===== Status yang bisa dibaca script lain =====
     public InteractionMode Interaction { get; private set; }
     public bool IsGrounded { get { return isGrounded; } }
@@ -32,6 +45,10 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Animator anim;
     private bool isGrounded;
+    private bool wasGrounded;
+    private float fallSpeed;
+    private float footstepTimer;
+    private int lastFootstep = -1;
     private bool facingRight = true;
     private float moveInput;
     private float nextFireTime = 0f;
@@ -94,6 +111,8 @@ public class PlayerController : MonoBehaviour
             else if (moveInput < 0 && facingRight) Flip();
         }
 
+        HandleFootsteps(channel, grab);
+
         // ===== LOMPAT =====
         if (free && (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.Space)))
             lastJumpPressTime = Time.time;
@@ -105,6 +124,7 @@ public class PlayerController : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             if (anim != null) anim.SetTrigger("jump");
+            AudioManager.PlaySfx(jumpSfx, jumpVolume, 0.08f);
 
             lastJumpPressTime = -10f;
             lastGroundedTime = -10f;
@@ -141,6 +161,38 @@ public class PlayerController : MonoBehaviour
 
         GameObject water = Instantiate(waterPrefab, firePoint.position, Quaternion.identity);
         water.GetComponent<WaterProjectile>().Setup(mousePos);
+        AudioManager.PlaySfx(shootSfx, shootVolume, 0.12f, 0.12f);   // jeda minimal 0.12 detik biar tidak berisik
+    }
+
+    // ===== Suara langkah dan mendarat =====
+    void HandleFootsteps(bool channel, bool grab)
+    {
+        // mendarat: baru menyentuh tanah setelah jatuh cukup cepat
+        if (!isGrounded) fallSpeed = rb.linearVelocity.y;
+        if (isGrounded && !wasGrounded && fallSpeed < -3f)
+            AudioManager.PlaySfx(landSfx, landVolume, 0.08f);
+        wasGrounded = isGrounded;
+
+        // langkah: hanya saat benar-benar bergerak di tanah (tidak saat nabrak tembok)
+        bool moving = isGrounded && !channel && Mathf.Abs(rb.linearVelocity.x) > 0.5f;
+        if (!moving)
+        {
+            footstepTimer = 0f;   // langkah pertama langsung bunyi saat mulai jalan
+            return;
+        }
+
+        footstepTimer -= Time.deltaTime;
+        if (footstepTimer > 0f) return;
+
+        footstepTimer = grab ? footstepInterval * 1.6f : footstepInterval;   // lebih lambat saat dorong batu
+
+        if (footstepSfx == null || footstepSfx.Length == 0) return;
+
+        int i = Random.Range(0, footstepSfx.Length);
+        if (footstepSfx.Length > 1 && i == lastFootstep) i = (i + 1) % footstepSfx.Length;   // jangan sama dua kali berturut
+        lastFootstep = i;
+
+        AudioManager.PlaySfx(footstepSfx[i], footstepVolume, 0.1f);
     }
 
     void FixedUpdate()

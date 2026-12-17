@@ -9914,5 +9914,9 @@ MonoBehaviour:
   flickerSpeed: 8
   flickerAmount: 0
   minScale: 0.3
+  extinguishSfx: {fileID: 8300000, guid: 7d4252420cd834f4a9ccd80f615bd4be, type: 3}
+  burnLoopSfx: {fileID: 8300000, guid: fd0bd792ae3957e4ea1d096a5b5c9271, type: 3}
+  burnLoopVolume: 0.35
+  burnHearRange: 8
   embers: {fileID: 0}
   smoke: {fileID: 0}

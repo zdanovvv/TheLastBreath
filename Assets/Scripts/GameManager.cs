@@ -33,6 +33,10 @@ public class GameManager : MonoBehaviour
     public string menuScene = "MainMenu";
     public bool isLastLevel = false;
 
+    [Header("Suara")]
+    public AudioClip deathSfx;
+    public AudioClip winSfx;
+
     // BARU: disimpan static supaya tidak hilang saat scene di-reload
     public static int DeathsInRow = 0;
     public static string FailedLevel = "";    // level yang gagal, dipakai tombol RETRY
@@ -105,6 +109,7 @@ public class GameManager : MonoBehaviour
         IsGameOver = true;                  // kontrol pemain langsung mati
 
         DeathsInRow++;                      // BARU: satu napas habis
+        AudioManager.PlaySfx(deathSfx);
 
         StartCoroutine(DeathRoutine());
     }
@@ -162,6 +167,7 @@ public class GameManager : MonoBehaviour
         IsGameOver = true;
 
         if (completesGame) SaveSystem.MarkCompleted();   // main menu jadi berasap
+        AudioManager.PlaySfx(winSfx);
 
         StartCoroutine(WinRoutine());
     }

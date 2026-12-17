@@ -20,6 +20,12 @@ public class BurningTree : MonoBehaviour
     public float shakeAmount = 0.03f;
     public float shakeTime = 0.08f;
 
+    [Header("Suara")]
+    public AudioClip extinguishSfx;    // suara api padam
+    public AudioClip burnLoopSfx;      // suara api menyala (loop)
+    [Range(0f, 1f)] public float burnLoopVolume = 0.35f;
+    public float burnHearRange = 8f;   // sejauh ini api masih terdengar
+
     [Header("Partikel (opsional)")]
     public ParticleSystem embers;      // percikan bara, child dari pohon
     public ParticleSystem smoke;       // asap saat padam, child dari pohon
@@ -31,6 +37,16 @@ public class BurningTree : MonoBehaviour
     private float maxHealth;
     private float baseEmission;
     private float timeOffset;          // BARU: supaya tiap pohon tidak berkedip serempak
+
+    void OnEnable()
+    {
+        if (!extinguished) FireSound.Register(this, burnLoopSfx, burnLoopVolume, burnHearRange);
+    }
+
+    void OnDisable()
+    {
+        FireSound.Unregister(this);
+    }
 
     void Start()
     {
@@ -82,8 +98,10 @@ public class BurningTree : MonoBehaviour
     void Extinguish()
     {
         extinguished = true;
+        FireSound.Unregister(this);
         if (shakeRoutine != null) StopCoroutine(shakeRoutine);
         transform.position = startPos;
+        AudioManager.PlaySfx(extinguishSfx, 0.8f, 0.1f);
 
         // Ganti ke gambar setelah padam
         if (sr != null)

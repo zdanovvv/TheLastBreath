@@ -11,7 +11,7 @@ public class TextMenuItem : MonoBehaviour, IPointerEnterHandler, ISelectHandler,
     public Color highlightColor = new Color(1f, 0.54f, 0.12f);
 
     [Header("Deskripsi (opsional)")]
-    public TMP_Text descriptionText;       // teks kecil di bawah layar
+    public TMP_Text descriptionText;
     [TextArea] public string description;
 
     void Awake()

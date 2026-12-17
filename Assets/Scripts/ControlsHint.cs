@@ -45,6 +45,9 @@ public class ControlsHint : MonoBehaviour
 
         if (stage1Done) return;
 
+        // Lagi pause: jangan hitung input apa pun
+        if (PauseManager.IsPaused) return;
+
         if (!moved && Input.GetAxisRaw("Horizontal") != 0)
         {
             moved = true;

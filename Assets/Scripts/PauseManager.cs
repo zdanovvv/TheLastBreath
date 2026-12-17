@@ -1,6 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using System.Collections;
+using System.Collections.Generic;
 
 public class PauseManager : MonoBehaviour
 {
@@ -8,7 +12,7 @@ public class PauseManager : MonoBehaviour
 
     [Header("UI")]
     public GameObject pausePanel;      // panel pause (full screen)
-    public GameObject pauseCard;       // menu utama pause (disembunyikan saat Options terbuka)
+    public GameObject pauseCard;       // boleh kosong (dulu kartu lama)
     public GameObject pauseButton;     // tombol pause di kiri atas (boleh kosong)
     public GameObject settingsPanel;   // panel Options
 
@@ -46,6 +50,10 @@ public class PauseManager : MonoBehaviour
             if (pauseButton.activeSelf != visible) pauseButton.SetActive(visible);
         }
 
+        // Klik mouse saat pause dicek manual (jalan walau sistem klik Unity bermasalah)
+        if (IsPaused && Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame)
+            ClickUnderMouse();
+
         if (GameManager.IsGameOver) return;
 
         if (Input.GetKeyDown(pauseKey))
@@ -58,6 +66,36 @@ public class PauseManager : MonoBehaviour
         }
     }
 
+    void ClickUnderMouse()
+{
+    if (EventSystem.current == null || pausePanel == null) return;
+
+    var data = new PointerEventData(EventSystem.current)
+    {
+        position = Mouse.current.position.ReadValue()
+    };
+    var hits = new List<RaycastResult>();
+    EventSystem.current.RaycastAll(data, hits);
+
+    foreach (var h in hits)
+    {
+        var b = h.gameObject.GetComponentInParent<Button>();
+        if (b == null || !b.transform.IsChildOf(pausePanel.transform)) continue;
+
+        Debug.Log("PAUSE KLIK: " + b.name);
+
+        switch (b.name)
+        {
+            case "ResumeButton":   Resume();       break;
+            case "RestartButton":  Restart();      break;
+            case "OptionButton":   OpenSettings(); break;
+            case "MainMenuButton": BackToMenu();   break;
+            case "Btn_Back":       CloseSettings(); break;
+        }
+        return;
+    }
+}
+
     public void TogglePause()
     {
         if (IsPaused) Resume();
@@ -66,7 +104,6 @@ public class PauseManager : MonoBehaviour
 
     public void Pause()
     {
-        Debug.Log("Pause() dipanggil");  
         if (IsPaused || GameManager.IsGameOver) return;
 
         IsPaused = true;
@@ -85,8 +122,6 @@ public class PauseManager : MonoBehaviour
 
     public void Resume()
     {
-        Debug.Log("Resume() dipanggil. IsPaused = " + IsPaused);   // <-- baris baru
-
         if (!IsPaused) return;
 
         IsPaused = false;

@@ -22,6 +22,13 @@ public class PushableRock : MonoBehaviour
     public float lockX = 0f;               // posisi X (world) batu di tujuan
     public bool pushToRight = true;        // batu didorong ke kanan? (false = ke kiri)
 
+    [Header("Suara")]
+    public AudioClip scrapeSfx;            // suara batu bergesek (loop, bunyi saat batu digeser)
+    [Range(0f, 1f)] public float scrapeVolume = 0.5f;
+    public AudioClip lockSfx;              // suara saat batu sampai tujuan dan terkunci
+    [Range(0f, 1f)] public float lockVolume = 0.9f;
+
+    private AudioSource scrapeSrc;
     private bool locked;
     private Rigidbody2D rb;
     private Collider2D col;
@@ -46,6 +53,18 @@ public class PushableRock : MonoBehaviour
         }
 
         LockX(true);
+
+        // pemutar suara gesekan (loop), lewat grup SFX supaya ikut slider SFX
+        if (scrapeSfx != null)
+        {
+            scrapeSrc = gameObject.AddComponent<AudioSource>();
+            scrapeSrc.clip = scrapeSfx;
+            scrapeSrc.loop = true;
+            scrapeSrc.playOnAwake = false;
+            scrapeSrc.spatialBlend = 0f;
+            scrapeSrc.volume = 0f;
+            scrapeSrc.outputAudioMixerGroup = AudioManager.SfxGroup;
+        }
     }
 
     void Start()
@@ -57,6 +76,8 @@ public class PushableRock : MonoBehaviour
     void Update()
     {
         if (playerCtrl == null) return;
+
+        UpdateScrape();
 
         // batu jatuh ke jurang: kembali ke tempat awal supaya puzzle tidak macet
         if (resetIfFallen && transform.position.y < fallY)
@@ -92,6 +113,29 @@ public class PushableRock : MonoBehaviour
         UpdatePrompt(inRange && !grabbed);
     }
 
+    // Suara gesekan: hanya bunyi saat batu DIPEGANG dan benar-benar bergerak.
+    // Volume dan nada mengikuti kecepatan geser; berhenti halus saat batu diam.
+    void UpdateScrape()
+    {
+        if (scrapeSrc == null) return;
+
+        float speed = Mathf.Abs(rb.linearVelocity.x);
+        bool sliding = grabbed && !locked && speed > 0.1f && !PauseManager.IsPaused;
+
+        float target = sliding ? scrapeVolume : 0f;
+        scrapeSrc.volume = Mathf.MoveTowards(scrapeSrc.volume, target, 4f * Time.unscaledDeltaTime);
+        scrapeSrc.pitch = Mathf.Lerp(0.9f, 1.1f, Mathf.Clamp01(speed / 3f));
+
+        if (scrapeSrc.volume > 0.001f)
+        {
+            if (!scrapeSrc.isPlaying) scrapeSrc.Play();
+        }
+        else if (scrapeSrc.isPlaying)
+        {
+            scrapeSrc.Pause();
+        }
+    }
+
     void FixedUpdate()
     {
         if (grabbed && playerRb != null)
@@ -112,6 +156,7 @@ public class PushableRock : MonoBehaviour
     {
         Release();                 // lepas genggaman dulu (kalau lagi dipegang)
         locked = true;
+        AudioManager.PlaySfx(lockSfx, lockVolume, 0.05f);
         LockX(true);               // kunci sumbu X selamanya
         rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
     }

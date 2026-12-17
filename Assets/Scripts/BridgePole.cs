@@ -31,7 +31,8 @@ public class BridgePole : MonoBehaviour
 
     [Header("Efek (opsional)")]
     public ParticleSystem dust;
-    public AudioSource landSound;
+    public AudioClip landSfx;                       // suara saat roboh / mendarat
+    [Range(0f, 1f)] public float landVolume = 0.9f;
 
     private enum State { Standing, Falling, Fallen }
     private State state = State.Standing;
@@ -227,7 +228,7 @@ public class BridgePole : MonoBehaviour
         }
 
         if (dust != null) dust.Play();
-        if (landSound != null) landSound.Play();
+        AudioManager.PlaySfx(landSfx, landVolume, 0.05f);
 
         // pantulan kecil
         float back = target + (dir > 0f ? bounceAngle : -bounceAngle);

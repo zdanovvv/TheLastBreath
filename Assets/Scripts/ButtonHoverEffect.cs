@@ -14,6 +14,10 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public Color hoverColor = new Color(0.686f, 0.604f, 0.573f); // Warna palet #af9a92
     public Color clickColor = Color.gray;
 
+    [Header("Suara")]
+    public AudioClip hoverSfx;
+    public AudioClip clickSfx;
+
     private Vector3 originalScale;
     private Vector3 targetScale;
     private Color targetColor;
@@ -50,6 +54,7 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public void OnPointerEnter(PointerEventData eventData)
     {
         isHovered = true;
+        AudioManager.PlaySfx(hoverSfx, 0.6f);
         targetScale = originalScale * hoverScale;
         targetColor = hoverColor;
     }
@@ -65,6 +70,7 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
     // Saat tombol ditekan (klik tahan)
     public void OnPointerDown(PointerEventData eventData)
     {
+        AudioManager.PlaySfx(clickSfx, 0.8f);
         targetScale = originalScale * clickScale;
         targetColor = clickColor;
     }

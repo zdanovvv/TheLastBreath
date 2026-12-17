@@ -16,6 +16,12 @@ public class Fire : MonoBehaviour
     public float flickerAmount = 0f;
     public float minScale = 0.3f;
 
+    [Header("Suara")]
+    public AudioClip extinguishSfx;  // suara api padam
+    public AudioClip burnLoopSfx;    // suara api menyala (loop)
+    [Range(0f, 1f)] public float burnLoopVolume = 0.35f;
+    public float burnHearRange = 8f; // sejauh ini api masih terdengar
+
     [Header("Partikel (opsional)")]
     public ParticleSystem embers;    // percikan bara, child dari api
     public ParticleSystem smoke;     // asap saat padam, child dari api
@@ -29,6 +35,16 @@ public class Fire : MonoBehaviour
     private float baseEmission;
 
     public bool IsDying { get { return dying; } }
+
+    void OnEnable()
+    {
+        if (!dying) FireSound.Register(this, burnLoopSfx, burnLoopVolume, burnHearRange);
+    }
+
+    void OnDisable()
+    {
+        FireSound.Unregister(this);
+    }
 
     void Start()
     {
@@ -99,7 +115,9 @@ public class Fire : MonoBehaviour
     IEnumerator Extinguish()
     {
         dying = true;
+        FireSound.Unregister(this);
         if (col != null) col.enabled = false;
+        AudioManager.PlaySfx(extinguishSfx, 0.8f, 0.1f);
 
         if (countsForWin && GameManager.Instance != null)
             GameManager.Instance.FireExtinguished();
